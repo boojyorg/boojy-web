@@ -30,6 +30,8 @@ convention is in the suite root's `AGENTS.md`.
   checks), Google (spelling word lists on Windows and Linux) and websites a note's pictures load
   from, says what the app keeps outside your notes folder, and covers the test version at
   notes.boojy.org.
+- **The privacy policy covers Dropbox sync on a computer too.** One section for computer and phone
+  says what the app reads in your Dropbox, what it keeps on your device and how to remove it.
 - **Boojy Design is on hold.** Its page is gone and `/design/` now sends you to the homepage,
   until Audio and Notes are both in Beta.
 
