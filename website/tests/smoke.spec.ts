@@ -89,6 +89,50 @@ test('/notes/ offers desktop downloads, Linux included, and no web app link', as
   }
 });
 
+// The installer is unsigned: one quiet line, for Windows alone, that opens on why it warns and
+// how to check the file before running it.
+for (const width of [360, 1280]) {
+  test(`/notes/ explains the Windows warning on request, in one line at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/notes/');
+    const choose = (id: string) =>
+      expect(async () => {
+        await page.getByRole('link', { name: 'Other platforms' }).click();
+        await page.locator(`.platform-item[data-platform="${id}"]`).click({ timeout: 1000 });
+      }).toPass();
+    const help = page.locator('.dl-windows-help');
+    const line = help.locator('summary');
+    const steps = help.getByText('SHA-256');
+
+    await choose('windows-x64');
+    await expect(line).toHaveText('Why does Windows show a warning?');
+    expect((await line.boundingBox())?.height).toBeLessThan(32);
+    await expect(steps).toBeHidden();
+    await expect(page.getByText('Run anyway')).toBeHidden();
+
+    await line.focus();
+    await page.keyboard.press('Enter');
+    await expect(steps).toBeVisible();
+    await expect(help).toContainText('signed yet');
+    await expect(help.getByRole('link', { name: /releases on GitHub/ })).toHaveAttribute(
+      'href',
+      'https://github.com/boojyorg/boojy-notes/releases/latest',
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    await page.keyboard.press('Enter');
+    await expect(steps).toBeHidden();
+
+    for (const other of ['mac-arm64', 'linux-appimage-x64']) {
+      await choose(other);
+      await expect(help).toHaveCount(0);
+    }
+  });
+}
+
 test.describe('on a phone', () => {
   test.use({
     userAgent:

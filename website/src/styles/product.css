@@ -54,11 +54,64 @@
 .dl-meta a:hover {
   color: var(--ink);
 }
-/* With Windows chosen: what to do when SmartScreen warns (the installer is unsigned). */
-.dl-windows-note {
-  max-width: 44ch;
-  text-align: center;
-  text-wrap: balance;
+/* With Windows chosen: why it warns, one line until opened (the installer is unsigned). */
+.dl-windows-help {
+  max-width: 46ch;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dl-windows-help summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  list-style: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dl-windows-help summary::-webkit-details-marker {
+  display: none;
+}
+.dl-windows-help summary:hover,
+.dl-windows-help[open] summary {
+  color: var(--ink);
+}
+.dl-windows-help-icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dl-windows-help-body {
+  padding: 6px 8px 0;
+  line-height: 1.5;
+  text-align: left;
+}
+.dl-windows-help-body p,
+.dl-windows-help-body ol {
+  margin: 0;
+}
+.dl-windows-help-body ol {
+  padding: 8px 0 0 20px;
+}
+.dl-windows-help-body li + li {
+  margin-top: 6px;
+}
+.dl-windows-help-body a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.dl-windows-help-body a:hover {
+  color: var(--ink);
+}
+.dl-windows-help-body code {
+  overflow-wrap: anywhere;
 }
 .notes-desktop-note {
   margin: 0;
