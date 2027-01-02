@@ -32,6 +32,56 @@ function normalize(platform: PlatformId): PlatformId {
   return platform === 'windows-arm64' ? 'windows-x64' : platform;
 }
 
+/**
+ * With Windows chosen: why SmartScreen warns (the installer is unsigned) and how to check the
+ * file first. One line until opened; a native disclosure, so keys and screen readers work.
+ */
+function WindowsWarningHelp({ installerUrl }: { installerUrl: string | null }) {
+  const file = installerUrl?.split('/').pop();
+  return (
+    <details className="dl-windows-help">
+      <summary>
+        <svg
+          className="dl-windows-help-icon"
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" />
+        </svg>
+        Why does Windows show a warning?
+      </summary>
+      <div className="dl-windows-help-body">
+        <p>
+          The Windows installer isn’t signed yet, so Windows can’t confirm who published it and may
+          stop it with “Windows protected your PC”. Check the file before you run it:
+        </p>
+        <ol>
+          <li>
+            Download it only from this page or from{' '}
+            <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+              Boojy Notes’ releases on GitHub
+            </a>
+            , where the button above gets it.
+          </li>
+          <li>
+            In PowerShell, in your Downloads folder, run{' '}
+            <code>Get-FileHash {file ?? '"the installer’s name"'}</code> and compare the result with
+            the SHA-256 GitHub shows beside that file.
+          </li>
+          <li>
+            If they match and you trust Boojy Notes, choose More info, then Run anyway. If they
+            differ, or Windows says it found a virus or other threat, delete the file and don’t run
+            it.
+          </li>
+        </ol>
+      </div>
+    </details>
+  );
+}
+
 interface Props {
   /** Display version from the build-time release fetch, e.g. `v0.10` (lands in static HTML). */
   version: string;
@@ -164,11 +214,7 @@ export function NotesDownload({ version, urls }: Props) {
           Other platforms
         </a>
       </p>
-      {selected?.id === 'windows-x64' && (
-        <p className="dl-meta dl-windows-note">
-          Windows may warn about an unknown publisher: choose More info, then Run anyway.
-        </p>
-      )}
+      {selected?.id === 'windows-x64' && <WindowsWarningHelp installerUrl={urls.winX64} />}
       <div className={panelClassName} ref={panelRef}>
         {platforms.map((platform) => (
           <a

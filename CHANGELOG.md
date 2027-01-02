@@ -6,6 +6,9 @@ convention is in the suite root's `AGENTS.md`.
 ## Unreleased
 
 ### Improvements
+- **The Windows warning, explained when you ask.** With Windows chosen, the two-line instruction
+  under the Notes download is now one line, "Why does Windows show a warning?". It opens on why
+  (the installer isn't signed yet) and how to check the file before running it.
 - **The new Boojy mark.** The mark in the top-left corner, the browser tab icon, the phone
   home-screen icon and the image shown when a link is shared are all the new sun, ring and planet.
   The tab icon is now sharp at any size.
